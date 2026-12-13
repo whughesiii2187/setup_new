@@ -3,12 +3,12 @@
 # Flatpak apps, Homebrew packages, zsh and dotfiles on any Fedora Atomic
 # system (Silverblue, Kinoite, COSMIC Atomic, Bluefin, darksaber, ...).
 # Every step checks what's already there first: on an image that ships
-# something (darksaber ships Flathub, Gear Lever, LibreOffice, Homebrew and
-# zsh), that step is skipped; on one that doesn't, it's installed here.
+# something (darksaber ships Flathub, Gear Lever, LibreOffice, Zen, Tor
+# Browser, Homebrew, gcc, Ghostty and zsh), that step is skipped; on one
+# that doesn't, it's installed here.
 # The only packages layered with rpm-ostree are ones with no Flatpak or
 # Homebrew alternative (gcc for Homebrew, Ghostty), and only when the image
 # lacks them. They're applied live, so no reboot is required.
-# darksaber ships all of it, so there only install_dotfiles.sh is needed.
 #
 # Usage: ./install_atomic_fedora.sh [niri|hypr] [dms|noctalia]
 #   Both args are optional. They pick which dotfiles overrides get stowed
@@ -163,7 +163,7 @@ else
   run_step ./install_brew.sh
 fi
 
-BREW_PACKAGES=(stow tmux neovim fzf lazygit claude-code font-0xproto-nerd-font gcc clipboard ripgrep tree-sitter-cli devcontainer hurl bat)
+BREW_PACKAGES=(stow tmux neovim fzf lazygit claude-code font-0xproto-nerd-font gcc clipboard ripgrep tree-sitter-cli devcontainer hurl bat podman-tui yt-dlp)
 if [ -x "$BREW" ]; then
   eval "$("$BREW" shellenv)"
   run_step brew install "${BREW_PACKAGES[@]}"

@@ -11,6 +11,7 @@ APPS=(
   org.chromium.Chromium
   com.github.PintaProject.Pinta
   org.gnome.seahorse.Application # manage gnome-keyring passwords and keys
+  io.podman_desktop.PodmanDesktop # GUI for containers, pods and images
 )
 
 failed=0
