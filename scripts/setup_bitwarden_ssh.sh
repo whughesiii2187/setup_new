@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 
-# Bitwarden's SSH agent creates a socket that the (sandboxed) app and
-# (unsandboxed) ssh/git both need to agree on the path to. Point both sides
-# at a path inside Bitwarden's own Flatpak data dir, which it can already
-# write to without any extra `flatpak override`. environment.d is
-# shell-agnostic (picked up by systemd --user for terminals and GUI apps
-# alike), so this doesn't need to touch the external dotfiles repo's zshrc.
+# Bitwarden's SSH agent creates a socket that the app and ssh/git both need
+# to agree on the path to. The native app uses its default path in $HOME; the
+# Flatpak can only write inside its own data dir, so use that when it's the
+# only one installed. environment.d is shell-agnostic (picked up by
+# systemd --user for terminals and GUI apps alike).
+if ! command -v bitwarden &>/dev/null && flatpak info com.bitwarden.desktop &>/dev/null; then
+  SOCK=%h/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
+else
+  SOCK=%h/.bitwarden-ssh-agent.sock
+fi
+
 mkdir -p ~/.config/environment.d
-cat >~/.config/environment.d/bitwarden-ssh-agent.conf <<'EOF'
-BITWARDEN_SSH_AUTH_SOCK=%h/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
-SSH_AUTH_SOCK=%h/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
+cat >~/.config/environment.d/bitwarden-ssh-agent.conf <<EOF
+BITWARDEN_SSH_AUTH_SOCK=$SOCK
+SSH_AUTH_SOCK=$SOCK
 EOF
 
-echo -e "\033[33mEnable \"SSH agent\" in Bitwarden's own Settings to finish SSH agent setup (can't be scripted).\033[0m"
+echo -e "\033[33mEnable \"SSH agent\" in Bitwarden's own Settings to finish SSH agent setup (can't be scripted), then log out and back in.\033[0m"

@@ -95,11 +95,10 @@ fi
 
 ## Bitwarden SSH agent ##
 if [ "$(uname)" != "Darwin" ]; then
-  if flatpak info com.bitwarden.desktop &>/dev/null; then
+  if command -v bitwarden &>/dev/null || flatpak info com.bitwarden.desktop &>/dev/null; then
     ./setup_bitwarden_ssh.sh
   else
-    # darksaber installs it on first boot; it may still be downloading
-    fail "Bitwarden isn't installed (yet); rerun this script once it is to set up its SSH agent"
+    fail "Bitwarden isn't installed; run install_bitwarden.sh to install it and set up its SSH agent"
   fi
 fi
 

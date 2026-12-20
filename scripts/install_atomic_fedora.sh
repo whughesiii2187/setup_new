@@ -212,6 +212,7 @@ run_step ./install_tor.sh
 run_step ./install_vlc.sh
 run_step ./install_whatsapp.sh
 run_step ./install_bitwarden.sh
+run_step ./install_proton_pass.sh
 run_step ./install_apps.sh
 
 # # ProtonVPN: install_vpn.sh uses dnf, which can't install onto Atomic

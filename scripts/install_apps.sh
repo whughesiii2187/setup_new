@@ -2,12 +2,12 @@
 
 # Everyday desktop apps from Flathub, shared by install_all.sh and
 # install_atomic_fedora.sh. ProtonVPN is handled per path (install_vpn.sh
-# on traditional installs, the Flatpak on Atomic).
+# on traditional installs, the Flatpak on Atomic). Bitwarden and Proton Pass
+# have their own scripts because their Flatpaks can't copy under niri.
 
 APPS=(
   us.zoom.Zoom
   org.localsend.localsend_app
-  me.proton.Pass
   org.chromium.Chromium
   com.github.PintaProject.Pinta
   org.gnome.seahorse.Application # manage gnome-keyring passwords and keys

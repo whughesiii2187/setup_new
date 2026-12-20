@@ -250,6 +250,7 @@ if [[ "$SHELL_ARG" != "dms" ]]; then
 fi
 
 run_step ./install_bitwarden.sh
+run_step ./install_proton_pass.sh
 run_step ./install_stow.sh
 run_step ./install_brew.sh "$MODE"
 run_step ./install_printer.sh
