@@ -5,10 +5,11 @@
 # Flatpak can only write inside its own data dir, so use that when it's the
 # only one installed. environment.d is shell-agnostic (picked up by
 # systemd --user for terminals and GUI apps alike).
+# It expands ${HOME} but not %h, so ${HOME} is written to the file literally.
 if ! command -v bitwarden &>/dev/null && flatpak info com.bitwarden.desktop &>/dev/null; then
-  SOCK=%h/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
+  SOCK='${HOME}/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock'
 else
-  SOCK=%h/.bitwarden-ssh-agent.sock
+  SOCK='${HOME}/.bitwarden-ssh-agent.sock'
 fi
 
 mkdir -p ~/.config/environment.d
